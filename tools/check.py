@@ -52,14 +52,15 @@ if os.path.exists(BASE):
     ns = L.eval("{}")
     L.eval("function(src, ns) local f = assert(loadstring(src)) f('InstanceGPS', ns) end")(base_text, ns)
     for mid, inst in ns.Instances.items():
-        base[mid] = {"name": inst.name, "bosses": {b.name for b in inst.bosses.values()}}
+        base[mid] = {"name": inst.name, "bosses": {b.name for b in inst.bosses.values()},
+                     "gates": {b.gate.name for b in inst.bosses.values() if b.gate and b.gate.name}}
 else:
     warnings.append("InstanceGPS's Data.lua not found (%s): boss names not checked" % BASE)
 
 NUM = (int, float)
 BOSS_FIELDS = {"name": str, "npcs": list, "spell": int, "yells": list, "noDeath": bool, "friendly": bool,
                "diff": int, "x": NUM, "y": NUM, "z": NUM, "f": int, "after": str, "wing": str, "id": int, "r": NUM}
-INSTANCE_KEYS = {"bosses", "hints", "removeHints", "paths", "order", "doors", "links"}
+INSTANCE_KEYS = {"bosses", "hints", "removeHints", "gates", "paths", "order", "doors", "links"}
 
 for mid, t in data.items():
     where = "[%s]" % mid
@@ -109,6 +110,13 @@ for mid, t in data.items():
     for s in t.get("removeHints") or []:
         if not isinstance(s, str):
             err("%s removeHints: list the start of each hint's text" % where)
+    for name, g in (t.get("gates") or {}).items():
+        w = "%s gate %r" % (where, name)
+        items = g.get("items") if isinstance(g, dict) else None
+        if not isinstance(items, list) or not items or not all(isinstance(i, int) for i in items):
+            err("%s: needs items, a list of item IDs" % w)
+        if known and name not in known["gates"]:
+            err("%s: InstanceGPS has no gate by that name here" % w)
     for name, p in (t.get("paths") or {}).items():
         w = "%s path to %r" % (where, name)
         pts = p.get("points") if isinstance(p, dict) else None
