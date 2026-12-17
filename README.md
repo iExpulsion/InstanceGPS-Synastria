@@ -8,6 +8,8 @@ Synastria's changes for [InstanceGPS](https://github.com/iExpulsion/InstanceGPS)
 2. Download `InstanceGPS_Synastria-<version>.zip` from the [latest release](../../releases/latest) and extract it into `World of Warcraft\Interface\AddOns`, next to the `InstanceGPS` folder.
 3. Restart the game. The InstanceGPS options panel title reads "InstanceGPS ... + Synastria".
 
+Report problems on [InstanceGPS's issues](https://github.com/iExpulsion/InstanceGPS/issues), the module's included.
+
 ## What's Changed
 
 - **Boss loot in the tooltips.** Hover a boss in the tracker, or the arrow, for that boss's drops on your current difficulty, from Synastria's own loot database: in Mythic, its Mythic drops. Items your character can still attune are listed first and marked "Attune", with a count at the end; ones already in your bags or bank read "Have".
