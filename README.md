@@ -1,5 +1,7 @@
 # InstanceGPS: Synastria
 
+![InstanceGPS + Synastria: what the module adds](docs/images/promo.svg)
+
 Synastria's changes for [InstanceGPS](https://github.com/iExpulsion/InstanceGPS), the dungeon and raid GPS for WoW 3.3.5a. InstanceGPS is built from AzerothCore's data; this module adjusts it where Synastria differs (bosses moved or added, hints, routes).
 
 ## Installing
