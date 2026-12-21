@@ -1,17 +1,18 @@
 """Report where Synastria's bosses differ from InstanceGPS's, as leads for Overrides.lua.
 
-    python tools/bosses.py [path to SynastriaData] [path to an InstanceGPS checkout]
+    python tools/bosses.py <client data folder> [path to an InstanceGPS checkout]
 
 Compares every boss InstanceGPS knows (and the custom ones in Overrides.lua) with the creature
-locations Synastria's client data lists (SynastriaData's creature-spawns.csv). Defaults: both
-checkouts next to this repo. Nothing is written; the report is for a person to check in game.
+locations in a folder of extracted client data (data/world/creature-spawns.csv). InstanceGPS
+defaults to a checkout next to this repo. Nothing is written; the report is for a person to check
+in game.
 
 Synastria lists one location for creatures that a script summons too, so a difference alone
 doesn't mean a boss moved. The report sorts what it finds by how sure it is:
 
 - MOVED: a boss AzerothCore spawns in place, which Synastria lists somewhere else. Needs the
-  AzerothCore world database dump that SynastriaData's verify tool reads (tools/verify/sqldump.py);
-  without it these show as DIFFERS.
+  AzerothCore world database, through the data folder's tools/verify/sqldump.py; without it these
+  show as DIFFERS.
 - DIFFERS: Synastria's location is away from InstanceGPS's, for a boss placed by a script
   (InstanceGPS's tools/boss_fixups.json), or when there's no AzerothCore data to tell.
 - MISSING: a boss AzerothCore spawns in place that Synastria lists nowhere in the instance.
@@ -29,7 +30,9 @@ from lupa import lua51
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADDON = glob.glob(os.path.join(ROOT, "InstanceGPS_*"))[0]
-SYN = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "SynastriaData")
+if len(sys.argv) < 2:
+    sys.exit("Usage: python tools/bosses.py <client data folder> [path to an InstanceGPS checkout]")
+SYN = sys.argv[1]
 BASE = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "..", "InstanceGPS")
 
 NEAR = 5          # yards: a location this close to InstanceGPS's is the same spot

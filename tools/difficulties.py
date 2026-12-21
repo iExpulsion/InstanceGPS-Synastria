@@ -1,14 +1,14 @@
 """Write InstanceGPS_Synastria/Difficulties.lua: each boss creature's difficulty versions.
 
-    python tools/difficulties.py [path to SynastriaData] [path to InstanceGPS's Data.lua]
+    python tools/difficulties.py <client data folder> [path to InstanceGPS's Data.lua]
 
 Synastria's loot database lists a boss's heroic and 25-player drops under the creature's difficulty
 version ("Lord Marrowgar (3)" for 25 heroic), and the 3.3.5 client has no way to look those up. This
-reads them from SynastriaData's creatures.csv (difficulty_entry_1..3, extracted from the client's
-WoWExt files) for every creature InstanceGPS (and Overrides.lua) counts as a boss, and writes the
-creature IDs only. Run it again after a client patch or an InstanceGPS data update.
+reads them from a folder of extracted client data (data/world/creatures.csv, difficulty_entry_1..3)
+for every creature InstanceGPS (and Overrides.lua) counts as a boss, and writes the creature IDs
+only. Run it again after a client patch or an InstanceGPS data update.
 
-Defaults: SynastriaData and InstanceGPS checkouts next to this repo.
+Data.lua defaults to the one in an InstanceGPS checkout next to this repo.
 """
 import csv, glob, os, sys
 
@@ -16,7 +16,9 @@ from lupa import lua51
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADDON = glob.glob(os.path.join(ROOT, "InstanceGPS_*"))[0]
-SYN = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "SynastriaData")
+if len(sys.argv) < 2:
+    sys.exit("Usage: python tools/difficulties.py <client data folder> [path to InstanceGPS's Data.lua]")
+SYN = sys.argv[1]
 BASE = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "..", "InstanceGPS", "InstanceGPS", "Data.lua")
 OUT = os.path.join(ADDON, "Difficulties.lua")
 
